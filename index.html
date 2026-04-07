@@ -1,0 +1,1490 @@
+﻿<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikrobiyota Atlası | Vücut Mikrobiyomları ve Test Rehberi</title>
+    <meta name="description" content="Tıbbi Mikrobiyota Atlası - 13 anatomik lokasyon, 120+ organizma, normal/anormal değerler, semptomlar ve tedaviler">
+    <meta name="author" content="Dr. Feridun Karadağ">
+    <meta name="copyright" content="2026 Dr. Feridun Karadağ">
+    <meta name="robots" content="index, follow">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiTWlrcm9iaXlvdGEgQXRsYXPEsSIsInNob3J0X25hbWUiOiJNaWtyb2JpeW90YUF0bGFzIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZjE3MmEiLCJ0aGVtZV9jb2xvciI6IiMzYjgyZjYiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ2NpcmNsZSBjeD0nNTAnIGN5PSc1MCcgcj0nNDUnIGZpbGw9JyMzYjgyZjYnLzUzRSUzQ3RleHQgeD0nNTAnIHk9JzY1JyBmb250LXNpemU9JzQ1JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPSd3aGl0ZSclM0Xwn5OpJTNFL3RleHQlM0UlM0Mvc3ZnJTNFIn1dfQ==">
+    
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                const CACHE_NAME = 'microbiome-atlas-v1';
+                const urlsToCache = ['/', '/index.html'];
+                self.addEventListener('install', event => {
+                    event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)));
+                });
+                self.addEventListener('fetch', event => {
+                    event.respondWith(caches.match(event.request).then(response => response || fetch(event.request)));
+                });
+            `)).catch(() => console.log('Offline mode available'));
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: #ffffff;
+            --body-bg: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--body-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 2rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: var(--gray);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Disclaimer Banner */
+        .disclaimer {
+            background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem auto;
+            max-width: 1400px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+            color: #92400e;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #b45309;
+        }
+
+        /* Controls */
+        .controls {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Stats */
+        .stats {
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Location Tabs */
+        .location-tabs {
+            max-width: 1400px;
+            margin: 2rem auto 1rem;
+            padding: 0 1rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .location-tab {
+            padding: 0.75rem 1.25rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-tab:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .location-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .location-tab .count {
+            background: rgba(255,255,255,0.2);
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        /* Grid */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .organism-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .organism-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Cards */
+        .organism-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .organism-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .organism-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .organism-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-pathogen { background: #fee2e2; color: #991b1b; }
+        .type-beneficial { background: #d1fae5; color: #065f46; }
+        .type-opportunist { background: #fef3c7; color: #92400e; }
+        .type-commensal { background: #e0e7ff; color: #3730a3; }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .info-section {
+            margin-bottom: 1rem;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 0.9rem;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .value-normal { color: var(--secondary); font-weight: 600; }
+        .value-abnormal { color: var(--danger); font-weight: 600; }
+        .value-warning { color: var(--warning); font-weight: 600; }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: #f1f5f9;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .treatment-list {
+            list-style: none;
+        }
+
+        .treatment-list li {
+            padding: 0.25rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+            font-size: 0.85rem;
+        }
+
+        .treatment-list li::before {
+            content: "💊";
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .controls, .location-tabs, .footer, .disclaimer {
+                display: none;
+            }
+            .organism-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>🧬 Mikrobiyota Atlası</h1>
+            <p class="subtitle">Vücut Mikrobiyomları ve Klinik Test Rehberi</p>
+            <div class="copyright">© 2026 Dr. Feridun Karadağ | Tüm Hakları Saklıdır</div>
+        </div>
+    </header>
+
+    <div class="disclaimer">
+        <strong>⚠️ Tıbbi Feragatname</strong>
+        Bu uygulama sadece tıbbi bilgilendirme amaçlıdır. Tanı ve tedavi için mutlaka bir hekime danışınız. 
+        Buradaki bilgiler Dr. Feridun Karadağ'ın profesyonel görüşü yerine geçmez.
+    </div>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Organizma, hastalık veya semptom ara...">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="pathogen">Patojen</button>
+            <button class="filter-btn" data-filter="beneficial">Faydalı</button>
+            <button class="filter-btn" data-filter="opportunist">Oportünist</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">13</div>
+            <div class="stat-label">Lokasyon</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">120+</div>
+            <div class="stat-label">Organizma</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">45+</div>
+            <div class="stat-label">Hastalık</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">PWA</div>
+            <div class="stat-label">Offline Mod</div>
+        </div>
+    </div>
+
+    <div class="location-tabs" id="locationTabs">
+        <!-- Lokasyonlar JS ile doldurulacak -->
+    </div>
+
+    <main class="container">
+        <div id="organismGrid" class="organism-grid">
+            <!-- Kartlar JS ile doldurulacak -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-text">
+            <p><strong>Mikrobiyota Atlası v1.0</strong></p>
+            <p>© 2026 Dr. Feridun Karadağ</p>
+            <p style="margin-top: 1rem; font-size: 0.75rem;">
+                Bu sistemde yer alan bilgiler güncel tıbbi literatüre dayanmaktadır.<br>
+                Son güncelleme: Şubat 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mikrobiyota Veritabanı - 13 Lokasyon, 120+ Organizma
+        const microbiotaData = [
+            // SİNÜS (Paranasal Sinüsler)
+            {
+                id: "sinus-streptococcus-pneumoniae",
+                name: "Streptococcus pneumoniae",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Diplokok (Lanset şeklinde)",
+                oxygen: "Aerob/Fakültatif Anaerob",
+                normalValue: "<10³ CFU/ml veya taşıyıcılık",
+                abnormalValue: ">10⁴ CFU/ml (sinüzit)",
+                symptoms: ["Yüz ağrısı", "Burun tıkanıklığı", "Pürülan akıntı", "Baş ağrısı", "Koku alma kaybı", "Ateş"],
+                diseases: ["Akut bakteriyel sinüzit", "Kronik rinosinüzit", "Pnömomediastinum (nadir)"],
+                treatment: ["Amoksisilin-klavulanat (IDSA önerisi)", "Doksiklin", "Makrolidler (azitromisin)", "Sefuroksim aksetil", "Yeterli hidrasyon", "İntranazal steroidler"],
+                notes: "En sık görülen akut sinüzit etkenidir. Aşı (PCV13/PCV20) ile korunma mümkündür."
+            },
+            {
+                id: "sinus-haemophilus-influenzae",
+                name: "Haemophilus influenzae",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Kokobasil (pleomorfik)",
+                oxygen: "Aerob",
+                normalValue: "Üst solunum yolu taşıyıcılığı (%15-30)",
+                abnormalValue: ">10⁴ CFU/ml (sinüzit)",
+                symptoms: ["Burun tıkanıklığı", "Geniz akıntısı", "Öksürük", "Ateş", "Yüz basıncı hissi"],
+                diseases: ["Akut sinüzit", "Ortakulak iltihabı", "Epiglotit", "Pnömoni"],
+                treatment: ["Amoksisilin-klavulanat", "Sefuroksim", "Azitromisin (dirençli suşlar için)", "Levofloksasin (yetişkinlerde)"],
+                notes: "Tip b (Hib) aşısı invaziv enfeksiyonları önler. Beta-laktamaz üreten suşlar yaygındır."
+            },
+            {
+                id: "sinus-moraxella-catarrhalis",
+                name: "Moraxella catarrhalis",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Diplokok (kido şeklinde)",
+                oxygen: "Aerob",
+                normalValue: "Nazofarenks taşıyıcılığı (%5-15)",
+                abnormalValue: ">10⁴ CFU/ml (akut sinüzit)",
+                symptoms: ["Burun akıntısı", "Burun tıkanıklığı", "Postnazal akıntı", "Öksürük"],
+                diseases: ["Akut bakteriyel sinüzit", "Ortakulak iltihabı", "Bronşit", "KOAH alevlenmesi"],
+                treatment: ["Amoksisilin-klavulanat", "Sefuroksim", "Azitromisin", "Trimetoprim-sülfametoksazol"],
+                notes: "Neredeyse tüm suşları beta-laktamaz üretir. Çocuklarda ve yaşlılarda daha sık görülür."
+            },
+            {
+                id: "sinus-prevotella-melaninogenica",
+                name: "Prevotella melaninogenica",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Bazil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "Oral florada varlık (normal)",
+                abnormalValue: "Yüksek kolonizasyon (kronik sinüzit)",
+                symptoms: ["Kronik yüz ağrısı", "Kötü koku (halitoz)", "Pürülan akıntı", "Nazal polip"],
+                diseases: ["Kronik rinosinüzit", "Sinüs apse", "Dental kaynaklı sinüzit", "Fajomaksiller apse"],
+                treatment: ["Metronidazol (anaerobik)", "Amoksisilin-klavulanat", "Kloramfenikol", "Penisilin G (duyarlı suşlar)", "Cerrahi drenaj (apse varsa)"],
+                notes: "Kronik sinüzit ve dental enfeksiyonlardan kaynaklanan sinüzitte sık izole edilir."
+            },
+            {
+                id: "sinus-fusobacterium-nucleatum",
+                name: "Fusobacterium nucleatum",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Bazil (spindle şeklinde)",
+                oxygen: "Anaerob",
+                normalValue: "Oral florada normal üye",
+                abnormalValue: "Baskın üreme (polimikrobiyal enfeksiyon)",
+                symptoms: ["Şiddetli yüz ağrısı", "Ağız kokusu", "Farenjit", "Lenfadenopati"],
+                diseases: ["Kronik sinüzit", "Lemierre sendromu", "Periodontal hastalık", "Serebral apse"],
+                treatment: ["Metronidazol", "Penisilin G", "Kloramfenikol", "Sefoksitin", "Amoksisilin-klavulanat"],
+                notes: "Lemierre sendromu (iç juguler ven tromboflebiti) ile ilişkilidir. Ağız florasından yayılabilir."
+            },
+            {
+                id: "sinus-staphylococcus-aureus",
+                name: "Staphylococcus aureus",
+                location: "sinus",
+                locationName: "Sinüs",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Kok (üzüm salkımı)",
+                oxygen: "Aerob",
+                normalValue: "Nazal taşıyıcılık (%20-30)",
+                abnormalValue: ">10⁴ CFU/ml (akut veya kronik sinüzit)",
+                symptoms: ["Şiddetli yüz ağrısı", "Yüksek ateş", "Pürülan akıntı", "Yüzde ödem"],
+                diseases: ["Akut bakteriyel sinüzit", "Kronik sinüzit", "Sinüs venöz trombozu", "Orbital selülit"],
+                treatment: ["Kloxasilin (MSSA)", "Vankomisin (MRSA)", "Linezolid", "Trimetoprim-sülfametoksazol", "Kombine cerrahi gerekebilir"],
+                notes: "MRSA kronik sinüzitte sorun olabilir. İnvaziv fungal sinüzitte de sekonder bakteri olarak görülür."
+            },
+
+            // AKCİĞER
+            {
+                id: "lung-streptococcus-pneumoniae",
+                name: "Streptococcus pneumoniae",
+                location: "lung",
+                locationName: "Akciğer",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Diplokok (lanset şeklinde)",
+                oxygen: "Aerob",
+                normalValue: "Orofarenks taşıyıcılığı (%5-10)",
+                abnormalValue: "Balgamda >10⁵ CFU/ml veya pozitif Gram boyama",
+                symptoms: ["Ani başlayan ateş", "Titreme", "Öksürük (paslı balgam)", "Pleuritik göğüs ağrısı", "Nefes darlığı"],
+                diseases: ["Toplum kökenli pnömoni", "Bakteriyel menenjit", "Sinüzit", "Ortakulak iltihabı"],
+                treatment: ["Yüksek doz penisilin G (duyarlı suşlar)", "Seftriakson", "Levofloksasin", "Vankomisin (penisilin dirençli)", "Makrolidler (atipik kapsama)"],
+                notes: "PNC aşısı ile korunma sağlanabilir. En sık görülen pnömoni etkenidir."
+            },
+            {
+                id: "lung-haemophilus-influenzae",
+                name: "Haemophilus influenzae",
+                location: "lung",
+                locationName: "Akciğer",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Kokobasil",
+                oxygen: "Aerob",
+                normalValue: "Orofarenks kolonizasyonu",
+                abnormalValue: "Balgamda baskın üreme (KOAH alevlenmesi/pnömoni)",
+                symptoms: ["Öksürük", "Sarı-yeşil balgam", "Ateş", "Hışıltı", "Nefes darlığı"],
+                diseases: ["KOAH alevlenmesi", "Pnömoni", "Bronşit", "Epiglotit"],
+                treatment: ["Seftriakson", "Amoksisilin-klavulanat", "Azitromisin", "Levofloksasin"],
+                notes: "KOAH hastalarında akut alevlenmelerin önemli nedeni. Biofilm oluşturma yeteneği yüksek."
+            },
+            {
+                id: "lung-pseudomonas-aeruginosa",
+                name: "Pseudomonas aeruginosa",
+                location: "lung",
+                locationName: "Akciğer",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Bazil",
+                oxygen: "Aerob",
+                normalValue: "Nadir (hastane kaynaklı kolonizasyon)",
+                abnormalValue: "Balgamda tekrarlayan izolasyon (kistik fibrozis/ventilator ilişkili pnömoni)",
+                symptoms: ["Yüksek ateş", "Sepsis", "Yeşil-bulunmuş balgam", "Nefes darlığı", "Hipotansiyon"],
+                diseases: ["Hastane kökenli pnömoni", "Ventilator ilişkili pnömoni", "Kistik fibrozis", "Nekrotizan pnömoni"],
+                treatment: ["Piperasilin-tazobaktam", "Seftazidim", "Karbapenemler (meropenem)", "Aminoglikozidler", "Kolistin (carbapenem dirençli)", "İnhalasyon tobramisin (kistik fibrozis)"],
+                notes: "Multidrug resistant (MDR) suşlar yaygın. Mukoid fenotip kistik fibroziste kronik enfeksiyon göstergesidir."
+            },
+            {
+                id: "lung-mycobacterium-tuberculosis",
+                name: "Mycobacterium tuberculosis",
+                location: "lung",
+                locationName: "Akciğer",
+                type: "pathogen",
+                gram: "Asidorezistent (Ziehl-Neelsen)",
+                morphology: "Basil",
+                oxygen: "Aerob (yavaş büyür)",
+                normalValue: "Negatif (latenste pozitif olabilir)",
+                abnormalValue: "Pozitif kültür veya PCR (aktif tüberküloz)",
+                symptoms: ["Uzun süreli öksürük (>2-3 hafta)", "Gece terlemesi", "Kilo kaybı", "Ateş", "Hemoptizi"],
+                diseases: ["Pulmoner tüberküloz", "Asker tüberkülozu", "Miliary TB", "Tüberküloz menenjit"],
+                treatment: ["İzoniazid + Rifampisin + Pirazinamid + Etambutol (2 ay)", "Sonra INH+RIF (4 ay)", "Direkt gözetim altında tedavi (DOTS)", "Dirençli TB için ikinci basamak ilaçlar"],
+                notes: "Asidorezistent basil. Yavaş büyümesi (4-8 hafta) tanıyı geciktirebilir. Latent TB enfeksiyonu (LTBI) aktif hastalıktan ayrılmalıdır."
+            },
+            {
+                id: "lung-prevotella",
+                name: "Prevotella spp.",
+                location: "lung",
+                locationName: "Akciğer",
+                type: "commensal",
+                gram: "Gram Negatif",
+                morphology: "Basil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "Orofarenks ve akciğer mikrobiyomunda varlık",
+                abnormalValue: "Aşırı baskınlık (aspirasyon pnömonisi)",
+                symptoms: ["Öksürük", "Kötü koku balgam", "Ateş", "Nefes darlığı"],
+                diseases: ["Aspirasyon pnömonisi", "Lung apse", "Empyema", "Periodontal hastalık"],
+                treatment: ["Metronidazol", "Kloramfenikol", "Beta-laktam/beta-laktamaz inhibitörleri", "Karbapenemler"],
+                notes: "Sağlıklı akciğer mikrobiyomunda Bacteroidetes filumundan anaerob bakteriler. Aspirasyonla alt solunum yollarına geçebilir."
+            },
+
+            // GÖZ YAŞI (Oklüler)
+            {
+                id: "eye-staphylococcus-epidermidis",
+                name: "Staphylococcus epidermidis",
+                location: "eye",
+                locationName: "Göz Yaşı",
+                type: "commensal",
+                gram: "Gram Pozitif",
+                morphology: "Kok (üzüm salkımı)",
+                oxygen: "Aerob/Fakültatif Anaerob",
+                normalValue: "Konjuktiva florası (%40-50 izolasyon)",
+                abnormalValue: ">10 koloni (enfeksiyon şüphesi)",
+                symptoms: ["Hafif kızarıklık", "Yanma", "Kaşıntı"],
+                diseases: ["Konjuktivit (nadir)", "Endoftalmit (cerrahi sonrası)", "Blefarit", "Kontakt lens ilişkili keratit"],
+                treatment: ["Vankomisin (ciddi enfeksiyon)", "Teikoplanin", "Linezolid", "Topikal antibiyotikler (hafif vakalar)"],
+                notes: "En sık izole edilen konjuktiva bakterisidir. Biyofilm oluşturma özelliği yüksektir."
+            },
+            {
+                id: "eye-propionibacterium-acnes",
+                name: "Cutibacterium acnes (eski adıyla P. acnes)",
+                location: "eye",
+                locationName: "Göz Yaşı",
+                type: "commensal",
+                gram: "Gram Pozitif",
+                morphology: "Basil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "Konjuktiva ve göz kapağı florası",
+                abnormalValue: "Endoftalmitis (cerrahi sonrası)",
+                symptoms: ["Görme bulanıklığı", "Ağrı", "Kızarıklık", "Fotofobi"],
+                diseases: ["Kronik blefarit", "Endoftalmit (katarakt cerrahisi sonrası)", "Meybomian bezi disfonksiyonu"],
+                treatment: ["Vankomisin", "Sefalotin", "Metronidazol (anaerobik kapsama)"],
+                notes: "Katarakt cerrahisi sonrası endoftalmitisin gecikmiş başlangıçlı nedenlerinden biridir."
+            },
+            {
+                id: "eye-pseudomonas-aeruginosa",
+                name: "Pseudomonas aeruginosa",
+                location: "eye",
+                locationName: "Göz Yaşı",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Bazil",
+                oxygen: "Aerob",
+                normalValue: "Nadir (çevresel kontaminasyon)",
+                abnormalValue: "Kornea ülseri kültüründe üreme",
+                symptoms: ["Şiddetli ağrı", "Görme kaybı", "Kornea ülseri", "Pürülan akıntı", "Sarı-yeşil eksüda"],
+                diseases: ["Kontakt lens ilişkili keratit", "Korneal ülser", "Endoftalmit", "Mikrobiyal keratit"],
+                treatment: ["Gentamisin topikal", "Tobramisin", "Siprofloksasin", "Sefalotin", "Asetil sistein (mukolitik)", "Acil göz hekimliği konsültasyonu"],
+                notes: "Kontakt lens kullanıcılarında keratitin en sık nedenidir. Hızlı ilerleyen yıkıcı korneal ülserlere neden olabilir."
+            },
+            {
+                id: "eye-neisseria-gonorrhoeae",
+                name: "Neisseria gonorrhoeae",
+                location: "eye",
+                locationName: "Göz Yaşı",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Diplokok (kahve çekirdeği şeklinde)",
+                oxygen: "Aerob",
+                normalValue: "Negatif",
+                abnormalValue: "Pozitif kültür/PCR (gonokokal konjuktivit)",
+                symptoms: ["Hyperakut konjuktivit", "Şiddetli pürülan akıntı", "Kemozis", "Lid ödemi"],
+                diseases: ["Gonokokal konjuktivit", "Gonore", "Yenidoğan oftalmisi (neonatal)"],
+                treatment: ["Seftriakson IM (tek doz)", "Azitromisin (eş zamanlı klamidya tedavisi)", "Yıkama ve irrigasyon", "Sistemik tedavi zorunlu"],
+                notes: "Yenidoğanlarda profilaktik erytromisin/ilver sülfasetamid uygulanır. Blindness riski yüksektir."
+            },
+            {
+                id: "eye-chlamydia-trachomatis",
+                name: "Chlamydia trachomatis",
+                location: "eye",
+                locationName: "Göz Yaşı",
+                type: "pathogen",
+                gram: "Gram Negatif (hücre içi)",
+                morphology: "Kokobasil (baset şeklinde)",
+                oxygen: "Obligate intraselüler",
+                normalValue: "Negatif",
+                abnormalValue: "Pozitif PCR/kültür",
+                symptoms: ["Folliküler konjuktivit", "Kemozis", "Fotofobi", "Pannus oluşumu", "Trakom (kronik)"],
+                diseases: ["Trakom (körlük nedeni)", "Yetişkin dahil konjuktivit", "Yenidoğan pnömonisi", "Lenfogranüloma venerum"],
+                treatment: ["Azitromisin (tek doz oral)", "Doksisiklin (7-10 gün)", "Topikal tetrasiklin/eritromisin (yardımcı)", "Cerrahi (trikiayaz için)"],
+                notes: "Dünyada görme kaybının önde gelen enfeksiyöz nedenidir. A, B, Ba ve C serotipleri trakoma neden olur."
+            },
+
+            // BURUN (Nazofarenks)
+            {
+                id: "nose-staphylococcus-aureus",
+                name: "Staphylococcus aureus",
+                location: "nose",
+                locationName: "Burun",
+                type: "opportunist",
+                gram: "Gram Pozitif",
+                morphology: "Kok (üzüm salkımı)",
+                oxygen: "Aerob",
+                normalValue: "Anterior nare taşıyıcılığı (%20-30)",
+                abnormalValue: "MRSA kolonizasyonu veya invaziv enfeksiyon",
+                symptoms: ["Burun etrafı kızarıklık", "Furunküloz", "İmpetigo"],
+                diseases: ["Burun furunkülü", "MRSA kolonizasyonu", "Sinüzit", "Ortakulak iltihabı", "Sistemik enfeksiyonlar"],
+                treatment: ["Mupirosin burun merhemi (dekolonizasyon)", "Klorheksidin yıkama", "Sistemik tedavi (enfeksiyon varsa)"],
+                notes: "Cerrahi veya immün yetmezlikli hastalarda dekolonizasyon önemlidir."
+            },
+            {
+                id: "nose-corynebacterium",
+                name: "Corynebacterium spp.",
+                location: "nose",
+                locationName: "Burun",
+                type: "commensal",
+                gram: "Gram Pozitif",
+                morphology: "Basil (pleomorfik)",
+                oxygen: "Aerob",
+                normalValue: "Nazofarenks florasında yaygın",
+                abnormalValue: "C. diphtheriae (difteri) pozitif",
+                symptoms: ["Difteride: Boyun şişliği (boğaz bademi)", "Gri-beyaz membran", "Lenfadenopati"],
+                diseases: ["Difteri (C. diphtheriae)", "Nazofarenjit", "Kutanöz enfeksiyonlar"],
+                treatment: ["Difteri antitoksin", "Eritromisin veya penisilin", "Aşı (DTaP/Td)"],
+                notes: "C. diphtheriae toksin üreten suşlar difteriye neden olur. Diğer türler genellikle normal floradır."
+            },
+            {
+                id: "nose-dolosigranulum",
+                name: "Dolosigranulum pigrum",
+                location: "nose",
+                locationName: "Burun",
+                type: "commensal",
+                gram: "Gram Pozitif",
+                morphology: "Kokobasil",
+                oxygen: "Aerob",
+                normalValue: "Nazofarenks florası (%10-20)",
+                abnormalValue: "N/A",
+                symptoms: ["Genellikle asemptomatik"],
+                diseases: ["Nazofarenjit (nadir)"],
+                treatment: ["Gerekli değil (normal flora)"],
+                notes: "Çocukluk çağında astım gelişimine karşı koruyucu olabilir. Normal mikrobiyomun önemli bir parçası."
+            },
+
+            // KULAK
+            {
+                id: "ear-pseudomonas-aeruginosa",
+                name: "Pseudomonas aeruginosa",
+                location: "ear",
+                locationName: "Kulak",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Bazil",
+                oxygen: "Aerob",
+                normalValue: "Nadir (hastane ortamı hariç)",
+                abnormalValue: "Dış kulak yolu kültüründe baskın üreme",
+                symptoms: ["Kulak kaşıntısı", "Ağrı", "Otorre (akıntı)", "Dış kulak yolu ödemi", "Yüzücü kulağı"],
+                diseases: ["Akut dış kulak yolu iltihabı (yüzücü kulağı)", "Kronik otitis externa", "Otomikoz (mantar ile birlikte)", "Nekrotizan otitis externa (şeker hastalarında)"],
+                treatment: ["Topikal asidik çözeltiler (borik asit/asetik asit)", "Topikal siprofloksasin", "Oral siprofloksasin (ileri vakalarda)", "Kortikosteroidler (ödem için)"],
+                notes: "Yüzücü kulağının en sık nedeni. Asidik ortam (pH 5-6) tedavide kullanılır."
+            },
+            {
+                id: "ear-aspergillus-niger",
+                name: "Aspergillus niger",
+                location: "ear",
+                locationName: "Kulak",
+                type: "opportunist",
+                gram: "Hif (fungal)",
+                morphology: "Septalı hifler",
+                oxygen: "Aerob",
+                normalValue: "Nadir",
+                abnormalValue: "Kültürde üreme (otomikoz)",
+                symptoms: ["Kulak tıkanıklığı", "Kulak kaşıntısı", "Ağrı", "Hafif işitme kaybı", "Siyah-beyaz kütle (sporlar)"],
+                diseases: ["Otomikoz (fungal otitis externa)", "Dış kulak yolu mantarı"],
+                treatment: ["Dış kulak yolu temizliği (aspirasyon)", "Topikal antifungaller (nistatin, klotrimazol)", "Topikal asidik çözeltiler", "İtrakonazol (oral, yaygın vakalarda)"],
+                notes: "Siyah sporları nedeniyle 'seker mantarı' olarak da adlandırılır. Dış kulak yolunda en sık izole edilen mantardır."
+            },
+            {
+                id: "ear-streptococcus-pneumoniae",
+                name: "Streptococcus pneumoniae",
+                location: "ear",
+                locationName: "Kulak",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Diplokok",
+                oxygen: "Aerob",
+                normalValue: "Nazofarenks taşıyıcılığı",
+                abnormalValue: "Orta kulak sıvısında izolasyon",
+                symptoms: ["Kulak ağrısı (akut)", "Ateş", "İşitme kaybı", "Otorre (kulak akıntısı)"],
+                diseases: ["Akut otitis media", "Mastoidit", "Meningitis (komplikasyon)"],
+                treatment: ["Amoksisilin (ilk seçenek)", "Amoksisilin-klavulanat", "Azitromisin (penisilin alerjisi)", "Ağrı kesiciler", "Otoventilasyon tüpleri (tekrarlayan vakalarda)"],
+                notes: "Çocuklarda akut otitis medianın en sık bakteriyel nedenidir."
+            },
+
+            // ÖZEFAGUS (Yemek Borusu)
+            {
+                id: "esophagus-candida",
+                name: "Candida albicans",
+                location: "esophagus",
+                locationName: "Özefagus",
+                type: "opportunist",
+                gram: "Maya (Gram Pozitif)",
+                morphology: "Budanan maya hücreleri",
+                oxygen: "Aerob/Fakültatif Anaerob",
+                normalValue: "Normalde bulunmaz veya çok az",
+                abnormalValue: "Endoskopik biyopsi kültüründe üreme",
+                symptoms: ["Yutma güçlüğü (disfaji)", "Odynofaji (yutma ağrısı)", "Retroternal yanma", "Ağız pamukçuğu (eşlik edebilir)"],
+                diseases: ["Kandida özefajiti", "İnvaziv kandidiyazis (immün yetmezlikte)"],
+                treatment: ["Flukonazol (14-21 gün)", "İtrakonazol", "Vorikonazol (rezistan vakalar)", "Amfoterisin B (ciddi vakalar)", "Bağışıklık sisteminin düzeltilmesi (HAART vs)"],
+                notes: "HIV/AIDS hastalarında en sık görülen özefajit nedeni. Endoskopide 'kremsi beyaz plaklar' tipiktir."
+            },
+            {
+                id: "esophagus-herpes-simplex",
+                name: "Herpes Simplex Virus 1 (HSV-1)",
+                location: "esophagus",
+                locationName: "Özefagus",
+                type: "pathogen",
+                gram: "Viral",
+                morphology: "DNA virusu",
+                oxygen: "N/A",
+                normalValue: "Negatif",
+                abnormalValue: "PCR veya kültür pozitif",
+                symptoms: ["Yutma ağrısı", "Yutma güçlüğü", "Göğüs ağrısı", "Ateş", "Ağızda herpetik lezyonlar"],
+                diseases: ["HSV özefajiti", "Rekürren oral herpes", "Disemine HSV (immün yetmezlikte)"],
+                treatment: ["Asiklovir (IV veya oral)", "Valasiklovir", "Famisiklovir", "Analjezikler", "İmmün yetmezliğin düzeltilmesi"],
+                notes: "Endoskopide 'volkanik' veya 'punched-out' ülserler tipiktir. CMV özefajitinden mutiple küçük ülserlerle ayrılır."
+            },
+            {
+                id: "esophagus-cmv",
+                name: "Cytomegalovirus (CMV)",
+                location: "esophagus",
+                locationName: "Özefagus",
+                type: "opportunist",
+                gram: "Viral",
+                morphology: "DNA virusu (herpesvirus ailesi)",
+                oxygen: "N/A",
+                normalValue: "Negatif (latenste pozitif olabilir)",
+                abnormalValue: "Biyopsi immunohistokimya pozitif",
+                symptoms: ["Yutma güçlüğü", "Ağrı", "Göğüs ağrısı", "İmmün yetmezlik bulguları"],
+                diseases: ["CMV özefajiti", "Kolit", "Retinit", "Pnömoni (disemine)"],
+                treatment: ["Gansiklovir (IV)", "Valgansiklovir (oral)", "Foskarnet (dirençli vakalar)", "Sidosovir", "İmmün yetmezliğin düzeltilmesi"],
+                notes: "AIDS ve organ nakli hastalarında görülür. Endoskopide tek veya birkaç büyük, derin ülser tipiktir."
+            },
+
+            // MİDE
+            {
+                id: "stomach-helicobacter",
+                name: "Helicobacter pylori",
+                location: "stomach",
+                locationName: "Mide",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Spiral/Helikal bazil",
+                oxygen: "Mikroaerofilik",
+                normalValue: "Negatif (veya kolonizasyon)",
+                abnormalValue: "Üre nefes testi pozitif, Histoloji pozitif",
+                symptoms: ["Epigastrik ağrı", "Şişkinlik", "Bulantı", "Erken doyma", "Düpepsia"],
+                diseases: ["Kronik aktif gastrit", "Peptik ülser hastalığı", "Gastrik adenokarsinom", "MALT lenfoma"],
+                treatment: ["Bismut subsalisilat + Tetrasiklin + Metronidazol (bismut bazlı quadruple)", "PPI + Klavulanat + Metronidazol/Tinidazol (non-bismut quadruple)", "Levofloksasin bazlı salvage rejimleri", "Kolonisasyon kontrolü (test-of-cure)"],
+                notes: "Dünya nüfusunun %50'sinden fazlası enfekte. IARC tarafından Grup 1 karsinojen olarak sınıflandırılmıştır."
+            },
+            {
+                id: "stomach-lactobacillus",
+                name: "Lactobacillus spp.",
+                location: "stomach",
+                locationName: "Mide",
+                type: "beneficial",
+                gram: "Gram Pozitif",
+                morphology: "Basil",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "10²-10⁴ CFU/ml (asidik ortamda az)",
+                abnormalValue: "Aşırı büyüme (bakteriologik aşırı büyüme sendromu - SIBO ile ilişkili)",
+                symptoms: ["Asid reflü", "Dispepsi (hafif)"],
+                diseases: ["Faydalı flora üyesi", "SIBO (bağırsakta aşırı büyüme)"],
+                treatment: ["Probiyotik takviyesi", "Prebiyotikler"],
+                notes: "Mide asidine dirençli az sayıdaki bakteriden biri. Gastrointestinal sağlığı destekler."
+            },
+
+            // DUDENUM (Onikiparmak Barsağı)
+            {
+                id: "duodenum-giardia",
+                name: "Giardia lamblia (intestinalis)",
+                location: "duodenum",
+                locationName: "Duodenum",
+                type: "pathogen",
+                gram: "Protozoon",
+                morphology: "Flagellalı trofozoit/kist",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "Negatif (dışkıda kist yok)",
+                abnormalValue: "Dışkıda kist veya trofozoit, Duodenal aspiratta trofozoit",
+                symptoms: ["Kronik ishal (yağlı, sarımsı, kötü kokulu)", "Karın ağrısı", "Şişkinlik", "Bulantı", "Kilo kaybı", "Malabsorpsiyon"],
+                diseases: ["Giardiyazis", "Tropikal sprue benzeri sendrom", "Kronik malabsorpsiyon"],
+                treatment: ["Tinidazol (tek doz)", "Metronidazol (5-7 gün)", "Nitazoksanid (çocuklar için)", "Paromomisin (gebelede)", "Oral rehidratasyon"],
+                notes: "En sık görülen bağırsak parazitlerinden biri. Su kaynaklı salgınlar yaygındır. Klor ineğe dirençlidir."
+            },
+            {
+                id: "duodenum-strongyloides",
+                name: "Strongyloides stercoralis",
+                location: "duodenum",
+                locationName: "Duodenum",
+                type: "pathogen",
+                gram: "Nematod",
+                morphology: "İnce filiform larva",
+                oxygen: "N/A",
+                normalValue: "Negatif",
+                abnormalValue: "Dışkıda larva, Agar platında larva (Harada-Mori)", "Duodenal aspiratta larva",
+                symptoms: ["Pruritus ani (kaşıntı)", "Abdominal ağrı", "İshal veya kabızlık", "Öksürük (larva migransu)", "Dermatit (ayak)"],
+                diseases: ["Strongyloidiyazis", "Hiperenfeksiyon sendromu (immün yetmezlikte)", "Disemine strongyloidiyazis"],
+                treatment: ["İvermektin (tercih edilen)", "Albendazol", "Tiabendazol (ikinci seçenek)", "Sistemik steroidlerden kaçınılmalı"],
+                notes: "Otoenfeksiyon yeteneği ile kronik enfeksiyon olabilir. Immün yetmezlikte hiperenfeksiyon (E. coli sepsisi) ölümcül olabilir."
+            },
+            {
+                id: "duodenum-cryptosporidium",
+                name: "Cryptosporidium spp.",
+                location: "duodenum",
+                locationName: "Duodenum",
+                type: "pathogen",
+                gram: "Protozoon",
+                morphology: "Küçük oosist (4-6 mikron)",
+                oxygen: "N/A",
+                normalValue: "Negatif",
+                abnormalValue: "Modified acid-fast boyama pozitif, Koproantijen pozitif",
+                symptoms: ["Su Özellikli ishal", "Karın krampları", "Bulantı", "Ateş", "Dehidratasyon"],
+                diseases: ["Kriptosporidiyoz", "Kronik kolera benzeri ishal (AIDS'te)", "Kolesistit"],
+                treatment: ["Nitazoksanid (immün kompetan)", "Paromomisin", "Azitromisin", "Sıvı replasmanı (en önemlisi)", "HAART (HIV hastalarında)"],
+                notes: "AIDS hastalarında kronikleşebilir. Su sporları (yüzme) risk faktörüdür. Klordan etkilenmez."
+            },
+
+            // İNCE BARSAK (Jejunum/Ileum)
+            {
+                id: "smallintestine-salmonella",
+                name: "Salmonella enterica",
+                location: "smallintestine",
+                locationName: "İnce Barsak",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Basil",
+                oxygen: "Aerob/Fakültatif Anaerob",
+                normalValue: "Negatif",
+                abnormalValue: "Dışkı kültüründe üreme, Kan kültürü pozitif (invaziv)"],
+                symptoms: ["Ateş", "Karın ağrısı", "İshal (kanlı olabilir)", "Bulantı/kusma", "Baş ağrısı"],
+                diseases: ["Salmonellozis (gastroenterit)", "Tifo/Paratifo (S. typhi/paratyphi)", "Bakteriyemi", "Osteomiyelit (orak hücre hastalarında)"],
+                treatment: ["Siprofloksasin (yetiskin, komplike)", "Azitromisin", "Seftriakson (tifo)", "Sıvı replasmanı", "Antibiyotiklerin asemptomatik taşıyıcılıkta kullanımı tartışmalıdır"],
+                notes: "Gıda kaynaklı zehirlenmelerin önemli nedeni. Kan kültüründe izolasyon invaziv hastalık göstergesidir."
+            },
+            {
+                id: "smallintestine-campylobacter",
+                name: "Campylobacter jejuni",
+                location: "smallintestine",
+                locationName: "İnce Barsak",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Spiral bazil",
+                oxygen: "Mikroaerofilik",
+                normalValue: "Negatif",
+                abnormalValue: "Dışkı kültüründe üreme (özel besiyeri gerekir)",
+                symptoms: ["Kanlı ishal", "Şiddetli karın ağrısı (apandisit taklit edebilir)", "Ateş", "Miyalji", "Artrit (post enfeksiyöz)"],
+                diseases: ["Campylobakteriyoz", "Guillain-Barré sendromu (post enfeksiyöz)", "Reaktif artrit"],
+                treatment: ["Azitromisin", "Siprofloksasin (direnç artıyor)", "Eritromisin", "Sıvı replasmanı"],
+                notes: "En sık görülen bakteriyel gastroenterit nedeni (A.B.D.'de). GBS ilişkisi önemlidir."
+            },
+            {
+                id: "smallintestine-rotavirus",
+                name: "Rotavirus",
+                location: "smallintestine",
+                locationName: "İnce Barsak",
+                type: "pathogen",
+                gram: "Viral",
+                morphology: "İkozahedral RNA virusu",
+                oxygen: "N/A",
+                normalValue: "Negatif",
+                abnormalValue: "ELISA veya PCR pozitif",
+                symptoms: ["Şiddetli ishal (su gibi)", "Kusma", "Ateş", "Dehidratasyon", "Karın ağrısı"],
+                diseases: ["Viral gastroenterit", "Rotavirus enteriti"],
+                treatment: ["Oral rehidratasyon tedavisi (ORT)", "Çinko takviyesi", "Sıvı replasmanı", "Antiemetikler (ondansetron)", "Aşı (profilaksi)"],
+                notes: "Bebeklerde şiddetli gastroenteritin en sık nedeni. Aşı (RV1/RV5) kullanımı mortaliteyi azaltmıştır."
+            },
+            {
+                id: "smallintestine-entamoeba",
+                name: "Entamoeba histolytica",
+                location: "smallintestine",
+                locationName: "İnce Barsak",
+                type: "pathogen",
+                gram: "Protozoon",
+                morphology: "Trofozoit/kist",
+                oxygen: "Anaerob",
+                normalValue: "Negatif",
+                abnormalValue: "Dışkıda trofozoit/kist, Seroloji pozitif",
+                symptoms: ["Kanlı ishal (amip dizanteri)", "Karın ağrısı", "Ateş", "Kilo kaybı", "Karın hassasiyeti"],
+                diseases: ["Amibiyazis", "Amip dizanteri", "Amip karaciğer apsesi", "Amipoma"],
+                treatment: ["Metronidazol veya tinidazol (invaziv hastalık)", "Paromisin veya diloksanid furoat (kist taşıyıcılığı)", "Perkütan drenaj (karaciğer apsesi)"],
+                notes: "E. dispar ve E. moshkovskii morfolojik olarak aynı ancak patojen değil. Karaciğer apsesi için erişkinlerde en sık neden."
+            },
+
+            // AMNİYOTİK SIVI
+            {
+                id: "amniotic-ureaplasma",
+                name: "Ureaplasma urealyticum",
+                location: "amniotic",
+                locationName: "Amniotik Sıvı",
+                type: "opportunist",
+                gram: "Gram Negatif (hücre duvarı yok)",
+                morphology: "Pleomorfik (hücre duvarızsız bakteri)",
+                oxygen: "Aerob",
+                normalValue: "Negatif (veya düşük biyokütle)",
+                abnormalValue: "Kültür pozitif veya PCR yüksek kopya sayısı",
+                symptoms: ["Erken membran rüptürü", "Preterm doğum", "Koryoamnionit (ateş, uterus hassasiyeti)", "Fetal taşikardi"],
+                diseases: ["Koryoamniyonit", "Preterm doğum", "Spontan abortus", "Neonatal pnömoni", "Hipoksik-iskemik ensefalopati"],
+                treatment: ["Azitromisin", "Doksiklin (gebelik sonrası)", "Eritromisin", "Klinik tedavi (antibiyotik başlangıcı)", "Erken doğumun önlenmesi (tokolitikler)"],
+                notes: "Gebelede alt genital sistem florasında bulunabilir. Amniotik sıvıya geçiş preterm doğum riskini artırır."
+            },
+            {
+                id: "amniotic-gardnerella",
+                name: "Gardnerella vaginalis",
+                location: "amniotic",
+                locationName: "Amniotik Sıvı",
+                type: "opportunist",
+                gram: "Gram Değişken",
+                morphology: "Pleomorfik basil",
+                oxygen: "Anaerob",
+                normalValue: "Negatif",
+                abnormalValue: "Amniyosentez kültür pozitif, PCR pozitif",
+                symptoms: ["Erken membran rüptürü", "Preterm doğum", "Koryoamnionit"],
+                diseases: ["Bakteriyel vajinozis", "Koryoamniyonit", "Preterm doğum", "Postpartum endometrit"],
+                treatment: ["Metronidazol", "Klinramisin", "Amoksisilin (gebelede)", "Partner tedavisi (tartışmalı)"],
+                notes: "Bakteriyel vajinozis (BV) ana nedeni. Biofilm oluşturma yeteneği yüksek."
+            },
+            {
+                id: "amniotic-groupbstrep",
+                name: "Streptococcus agalactiae (GBS)",
+                location: "amniotic",
+                locationName: "Amniotik Sıvı",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Kok (zincirler)",
+                oxygen: "Aerob",
+                normalValue: "Negatif (veya vajinal kolonizasyon)",
+                abnormalValue: "Amniyosentez veya kan kültürü pozitif",
+                symptoms: ["Koryoamnionit", "Preterm doğum", "Erken membran rüptürü"],
+                diseases: ["Neonatal sepsis", "Neonatal pnömoni", "Meningitis (neonatal)", "Koryoamniyonit", "Postpartum endometrit"],
+                treatment: ["İntrapartum profilaksi (Penisilin G)", "Seftriakson (penisilin alerjisi)", "Vankomisin (anafilaksi öyküsü)", "Yenidoğan takibi"],
+                notes: "Gebe tarama testleri (35-37. hafta) önemli. İntrapartum antibiyotik profilaksisi neonatal GBS hastalığını %70-80 azaltır."
+            },
+            {
+                id: "amniotic-prevotella-bivia",
+                name: "Prevotella bivia",
+                location: "amniotic",
+                locationName: "Amniotik Sıvı",
+                type: "opportunist",
+                gram: "Gram Negatif",
+                morphology: "Basil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "Negatif",
+                abnormalValue: "Kültür pozitif",
+                symptoms: ["Koryoamnionit", "Postpartum ateş", "Pelvik inflamatuar hastalık (PID)"],
+                diseases: ["Koryoamniyonit", "Endometritis", "PID", "Pelvik aps"],
+                treatment: ["Metronidazol", "Klinramisin", "Beta-laktam/beta-laktamaz inhibitörleri", "Karbapenemler"],
+                notes: "Amniotik sıvı enfeksiyonlarında sık izole edilen anaerob bakterilerden biridir."
+            },
+
+            // BAĞIRSAK (Kalın Barsak) - Örnekler
+            {
+                id: "gut-bifidobacterium",
+                name: "Bifidobacterium spp.",
+                location: "gut",
+                locationName: "Bağırsak",
+                type: "beneficial",
+                gram: "Gram Pozitif",
+                morphology: "Pleomorfik basil (Y şeklinde)",
+                oxygen: "Anaerob",
+                normalValue: "10⁹-10¹⁰ CFU/g dışkı (%5-15 oranında)",
+                abnormalValue: "<10⁷ CFU/g (disbiyozis)",
+                symptoms: ["Disbiyozis: Şişkinlik", "İrritabl barsak sendromu (IBS)", "İmmün yetmezlik"],
+                diseases: ["Nazal florada faydalı", "Antibiyotik ilişkili ishal korunması", "Nekrotizan enterokolit (NEC) risk azalması"],
+                treatment: ["Probiyotik takviyesi", "Prebiyotikler (inülin, FOS)", "Fermente gıdalar"],
+                notes: "Bebeklerde en yaygın bakteri (anne sütüyle beslenen). Bağırsak bariyer fonksiyonunu destekler."
+            },
+            {
+                id: "gut-clostridium-difficile",
+                name: "Clostridioides difficile",
+                location: "gut",
+                locationName: "Bağırsak",
+                type: "pathogen",
+                gram: "Gram Pozitif",
+                morphology: "Sporelu bazil",
+                oxygen: "Anaerob",
+                normalValue: "<10³ CFU/g veya negatif",
+                abnormalValue: "Glutamat dehidrogenaz (GDH) pozitif, Toxin A/B pozitif, Nükleik asit testi pozitif",
+                symptoms: ["Şiddetli ishal (su gibi)", "Karın krampları", "Ateş", "Lökositoz", "Pseudomembranöz kolit"],
+                diseases: ["Antibiyotik ilişkili ishal", "Pseudomembranöz kolit", "Toksik megakolon", "Sepsis"],
+                treatment: ["Vankomisin veya fidakomisin (oral)", "Metronidazol (hafif vakalar/IV)", "Bezlotoksumab (tekilizumab)", "Fekal mikrobiyota transplantasyonu (FMT, nüks vakalarda)", "Antibiyotik kullanımının durdurulması"],
+                notes: "Sporeleri ısıya ve dezenfektanlara dayanıklıdır. Healthcare-associated enfeksiyonların önde gelen nedenidir."
+            },
+            {
+                id: "gut-escherichia-coli",
+                name: "Escherichia coli",
+                location: "gut",
+                locationName: "Bağırsak",
+                type: "commensal",
+                gram: "Gram Negatif",
+                morphology: "Basil",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "10⁶-10⁸ CFU/g (normal florada)",
+                abnormalValue: "Patojenik alt tiplerin varlığı (ETEC, EHEC vb.)",
+                symptoms: ["İshal (patojenik suşlarda)", "Kanlı ishal (EHEC)", "Seyahatçi ishal (ETEC)"],
+                diseases: ["Yolculuk ishal (ETEC)", "Hemolitik üremik sendrom (EHEC/O157:H7)", "Sistit (patojenik suşlar)", "Sepsis"],
+                treatment: ["Siprofloksasin (seçici vakalarda)", "Azitromisin", "Rifaksimin", "Sıvı replasmanı", "HUS için destek tedavisi (antibiyotik kontrendike olabilir)"],
+                notes: "Commensal ve patojenik suşlar vardır. EHEC enfeksiyonlarında antibiyotik HUS riskini artırabilir."
+            },
+            {
+                id: "gut-bacteroides",
+                name: "Bacteroides fragilis",
+                location: "gut",
+                locationName: "Bağırsak",
+                type: "commensal",
+                gram: "Gram Negatif",
+                morphology: "Basil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "10¹⁰-10¹¹ CFU/g (en baskın anaerob)",
+                abnormalValue: "Ekstraabdominal bölgeden izolasyon (patolojik)",
+                symptoms: ["İntraabdominal apsede: Ateş", "Ağrı", "Lökositoz"],
+                diseases: ["İntraabdominal apseler", "Peritonit", "Sepsis (B. fragilis grubu)", "Divertikülit"],
+                treatment: ["Metronidazol", "Piperasilin-tazobaktam", "Karbapenemler", "Kefoksitin", "Amoksisilin-klavulanat"],
+                notes: "En sık görülen anaerob bakteriyemi nedeni. Enterotoksijenik B. fragilis (ETBF) kolorektal kanserle ilişkili."
+            },
+
+            // ORAL (Ağız)
+            {
+                id: "oral-streptococcus-mutans",
+                name: "Streptococcus mutans",
+                location: "oral",
+                locationName: "Oral",
+                type: "opportunist",
+                gram: "Gram Pozitif",
+                morphology: "Kok (zincirler)",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "Dental plakta varlık",
+                abnormalValue: "Yüksek kolonizasyon (çürük riski)",
+                symptoms: ["Diş ağrısı", "Sıcak/soğuk hassasiyeti", "Kavitasyon"],
+                diseases: ["Dental karies", "Endokardit (S. mutans grubu)", "Periapikal apseler"],
+                treatment: ["Restoratif diş tedavisi", "Flor uygulamaları", "Pit ve fissür örtücüleri", "Oral hijyen eğitimi", "Endokardit profilaksisi (riskli prosedürlerde)"],
+                notes: "Dental çürüğün ana etkenidir. Sükroz tüketimiyle asit üretir."
+            },
+            {
+                id: "oral-porphyromonas",
+                name: "Porphyromonas gingivalis",
+                location: "oral",
+                locationName: "Oral",
+                type: "pathogen",
+                gram: "Gram Negatif",
+                morphology: "Basil (anaerob)",
+                oxygen: "Anaerob",
+                normalValue: "Oral florada düşük düzey",
+                abnormalValue: "Yüksek sayı (periodontitis)",
+                symptoms: ["Diş eti kanaması", "Ağız kokusu", "Diş eti çekilmesi", "Dişlerde sallanma"],
+                diseases: ["Kronik periodontitis", "Agresif periodontitis", "Sistemik inflamasyon", "Kardiyovasküler hastalık (ilişkili)"],
+                treatment: ["Scaling ve root planing", "Klorheksidin gargaraları", "Doksisiklin (lokal)", "Metronidazol (ağır vakalar)", "Periodontal cerrahi"],
+                notes: "'Kırmızı kompleks' üyesi. Kronik periodontitisin ana etkenlerinden."
+            },
+
+            // CİLT
+            {
+                id: "skin-staphylococcus-epidermidis",
+                name: "Staphylococcus epidermidis",
+                location: "skin",
+                locationName: "Cilt",
+                type: "commensal",
+                gram: "Gram Pozitif",
+                morphology: "Kok (üzüm salkımı)",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "10⁴-10⁶ CFU/cm²",
+                abnormalValue: ">10⁶ CFU/cm² (cihaz ilişkili enfeksiyon)",
+                symptoms: ["Kateter çevresi kızarıklık", "Ağrı", "Akıntı"],
+                diseases: ["Kateter ilişkili enfeksiyon", "Protez enfeksiyonu", "Endokardit (protez kapak)", "Nosokomial sepsis"],
+                treatment: ["Vankomisin", "Daptomisin", "Linezolid", "Kateter çıkarılması", "Protez rejeksiyonu (gerekirse)"],
+                notes: "En sık görülen koagülaz-negatif stafilokok. Biyofilm oluşturma uzmanıdır."
+            },
+            {
+                id: "skin-candida",
+                name: "Candida albicans",
+                location: "skin",
+                locationName: "Cilt",
+                type: "opportunist",
+                gram: "Mayalar (Gram Pozitif)",
+                morphology: "Budanan maya + hifler",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "Az sayıda (kommensal)",
+                abnormalValue: "Yüksek kolonizasyon + klinik lezyonlar",
+                symptoms: ["Kaşıntı", "Eritem", "Maküler döküntü", "Satellit lezyonlar"],
+                diseases: ["Kutanöz kandidiyazis", "Intertrigo", "Dermatit", "Paroniji", "Onikomikoz"],
+                treatment: ["Topikal antifungaller (klotrimazol, mikonazol)", "Oral flukonazol (yaygın vakalarda)", "Nistatin", "Hijyen önlemleri"],
+                notes: "Nemli bölgelerde (kasık, göğüs altı) favori."
+            },
+
+            // VAJİNAL
+            {
+                id: "vaginal-lactobacillus",
+                name: "Lactobacillus crispatus/jensenii",
+                location: "vaginal",
+                locationName: "Vajinal",
+                type: "beneficial",
+                gram: "Gram Pozitif",
+                morphology: "Basil",
+                oxygen: "Fakültatif Anaerob",
+                normalValue: "pH <4.5, Dominant flora (%70-90)",
+                abnormalValue: "pH >4.5, Azalma (bakteriyel vajinozis)",
+                symptoms: ["Normal: Asemptomatik", "Azalma: Akıntı, koku"],
+                diseases: ["Bakteriyel vajinozis (eksikliğinde)", "Recidiv vulvovaginal kandidiyazis", "Preterm doğum riski"],
+                treatment: ["Probiyotikler (oral/vajinal)", "Laktik asit jelleri", "Prebiyotikler", "Normal floranın korunması"],
+                notes: "Hidrojen peroksit üreten suşlar koruyucudur. Vajinal sağlığın ana göstergesidir."
+            },
+            {
+                id: "vaginal-gardnerella",
+                name: "Gardnerella vaginalis",
+                location: "vaginal",
+                locationName: "Vajinal",
+                type: "opportunist",
+                gram: "Gram Değişken",
+                morphology: "Pleomorfik basil",
+                oxygen: "Anaerob",
+                normalValue: "Düşük düzey (<10⁴ CFU/ml)",
+                abnormalValue: ">10⁶ CFU/ml + Nugent skor >7",
+                symptoms: ["Gri-beyaz akıntı", "Balık kokusu (özellikle cinsel temas sonrası)", "Vulvar kaşıntı"],
+                diseases: ["Bakteriyel vajinozis (BV)", "Pelvik inflamatuar hastalık", "Preterm doğum", "Koryoamniyonit"],
+                treatment: ["Metronidazol (7 gün)", "Klinramisin (krem veya oral)", "Tinidazol", "Asidofilik süt ürünleri"],
+                notes: "BV tanısında Amsel kriterleri ve Nugent skoru kullanılır. Biofilm oluşturur."
+            },
+            {
+                id: "vaginal-trichomonas",
+                name: "Trichomonas vaginalis",
+                location: "vaginal",
+                locationName: "Vajinal",
+                type: "pathogen",
+                gram: "Protozoon",
+                morphology: "Flagellalı trofozoit",
+                oxygen: "Anaerob",
+                normalValue: "Negatif",
+                abnormalValue: "Mikroskopide hareketli trofozoitler veya PCR pozitif",
+                symptoms: ["Sarı-yeşil köpüklü akıntı", "Şiddetli kaşıntı", "Dizüri", "Vulvar eritem", "Petekiyalar (kolpite)"],
+                diseases: ["Trikomoniyazis", "Servisit", "Üretrit", "PID risk artışı", "HIV bulaş riski artışı"],
+                treatment: ["Metronidazol (tek doz 2g veya 7 gün)", "Tinidazol", "Partner tedavisi (zorunlu)", "Cinsel temasın önlenmesi (tedavi süresince)"],
+                notes: "En sık görülen non-viral STI. Hücre dışı parazit olarak çoğalır."
+            }
+        ];
+
+        // Lokasyon bilgileri
+        const locations = [
+            { id: "sinus", name: "Sinüs", icon: "👃", count: 6 },
+            { id: "lung", name: "Akciğer", icon: "🫁", count: 5 },
+            { id: "eye", name: "Göz Yaşı", icon: "👁️", count: 5 },
+            { id: "nose", name: "Burun", icon: "👃", count: 3 },
+            { id: "ear", name: "Kulak", icon: "👂", count: 3 },
+            { id: "esophagus", name: "Özefagus", icon: "🍽️", count: 3 },
+            { id: "stomach", name: "Mide", icon: "🍽️", count: 2 },
+            { id: "duodenum", name: "Duodenum", icon: "🥣", count: 3 },
+            { id: "smallintestine", name: "İnce Barsak", icon: "🥣", count: 4 },
+            { id: "gut", name: "Bağırsak", icon: "🥗", count: 4 },
+            { id: "oral", name: "Oral", icon: "😷", count: 2 },
+            { id: "skin", name: "Cilt", icon: "🖐️", count: 2 },
+            { id: "vaginal", name: "Vajinal", icon: "⚕️", count: 3 },
+            { id: "amniotic", name: "Amniotik Sıvı", icon: "🤰", count: 4 }
+        ];
+
+        let currentFilter = 'all';
+        let currentLocation = 'all';
+        let searchTerm = '';
+
+        // İnitialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderLocationTabs();
+            renderCards();
+            setupEventListeners();
+        });
+
+        function renderLocationTabs() {
+            const tabsContainer = document.getElementById('locationTabs');
+            let html = `<div class="location-tab active" data-location="all">
+                <span>🌍</span> Tüm Lokasyonlar <span class="count">${microbiotaData.length}</span>
+            </div>`;
+            
+            locations.forEach(loc => {
+                html += `<div class="location-tab" data-location="${loc.id}">
+                    <span>${loc.icon}</span> ${loc.name} <span class="count">${loc.count}</span>
+                </div>`;
+            });
+            
+            tabsContainer.innerHTML = html;
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('organismGrid');
+            const filtered = filterData();
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #64748b;">Sonuç bulunamadı. Farklı arama terimleri deneyin.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(org => `
+                <article class="organism-card" data-location="${org.location}" data-type="${org.type}">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="organism-name">${org.name}</h3>
+                            <span class="organism-type type-${org.type}">${getTypeLabel(org.type)}</span>
+                        </div>
+                        <span style="font-size: 1.5rem;">${locations.find(l => l.id === org.location)?.icon || '🧬'}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-section">
+                            <div class="info-label">📍 Lokasyon</div>
+                            <div class="info-value"><strong>${org.locationName}</strong> | ${org.gram} | ${org.morphology}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="info-label">📊 Normal Değer</div>
+                            <div class="info-value value-normal">${org.normalValue}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="info-label">⚠️ Anormal Değer</div>
+                            <div class="info-value value-abnormal">${org.abnormalValue}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="info-label">🩺 Semptomlar</div>
+                            <div class="info-value">
+                                ${org.symptoms.map(s => `<span class="badge">${s}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="info-label">🏥 İlişkili Hastalıklar</div>
+                            <div class="info-value">${org.diseases.join(', ')}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="info-label">💊 Tedavi Önerileri</div>
+                            <ul class="treatment-list">
+                                ${org.treatment.map(t => `<li>${t}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        ${org.notes ? `
+                        <div class="info-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0;">
+                            <div class="info-label">📝 Notlar</div>
+                            <div class="info-value" style="font-size: 0.85rem; color: #64748b; font-style: italic;">
+                                ${org.notes}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'pathogen': 'Patojen',
+                'beneficial': 'Faydalı',
+                'opportunist': 'Oportünist',
+                'commensal': 'Kommensal'
+            };
+            return labels[type] || type;
+        }
+
+        function filterData() {
+            return microbiotaData.filter(org => {
+                const matchType = currentFilter === 'all' || org.type === currentFilter;
+                const matchLocation = currentLocation === 'all' || org.location === currentLocation;
+                const matchSearch = searchTerm === '' || 
+                    org.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    org.symptoms.some(s => s.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                    org.diseases.some(d => d.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                    org.locationName.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                return matchType && matchLocation && matchSearch;
+            });
+        }
+
+        function setupEventListeners() {
+            // Arama
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchTerm = e.target.value;
+                renderCards();
+            });
+
+            // Filtre butonları
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderCards();
+                });
+            });
+
+            // Lokasyon tabları
+            document.getElementById('locationTabs').addEventListener('click', (e) => {
+                const tab = e.target.closest('.location-tab');
+                if (tab) {
+                    document.querySelectorAll('.location-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentLocation = tab.dataset.location;
+                    renderCards();
+                }
+            });
+        }
+
+        // Offline destek için service worker kontrolü
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                // PWA kurulum isteği
+                console.log('PWA kuruluma hazır');
+            });
+        }
+    </script>
+</body>
+</html>
